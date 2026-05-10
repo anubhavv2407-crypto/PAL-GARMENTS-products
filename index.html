@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Collection | Pal Garments Gonda</title>
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+        :root {
+            --navy: #0F1A2F;
+            --navy-mid: #162642;
+            --yellow: #FFCC00;
+            --yellow-hover: #F2C200;
+            --white: #FFFFFF;
+            --off-white: #FBFBFB;
+            --yellow-soft: #FFF9E6;
+            --text-dark: #111111;
+            --text-muted: #777777;
+            --border: #F0F0F0;
+            --transition-premium: 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+            --transition-smooth: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Basic Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--white); 
+            color: var(--text-dark); 
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Scroll Progress Bar --- */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 6px;
+            background: var(--yellow); z-index: 9999;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, .impact-text { font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; line-height: 0.9; }
+        .italic-serif { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; text-transform: lowercase; }
+
+        section { padding: 140px 5%; position: relative; }
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        /* --- Reveal Animations --- */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(60px) scale(0.98); 
+            filter: blur(5px);
+            transition: all 1.2s var(--transition-premium);
+            will-change: transform, opacity, filter;
+        }
+        .reveal.in-view { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100px;
+            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; z-index: 9000; transition: 0.4s var(--transition-smooth);
+        }
+        nav.scrolled { height: 80px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .nav-logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo-img { height: 75px; width: auto; transition: 0.4s; object-fit: contain; }
+        nav.scrolled .nav-logo-img { height: 55px; }
+        .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--navy); letter-spacing: 0.05em; transition: 0.4s; }
+        nav.scrolled .nav-logo-text { font-size: 26px; }
+
+        .nav-links { display: flex; gap: 35px; }
+        .nav-links a { text-decoration: none; color: var(--navy); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; transition: 0.3s; }
+        .nav-links a:hover { color: var(--yellow); }
+
+        .btn-premium-nav {
+            background: var(--navy); color: var(--white);
+            padding: 13px 28px; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.2em; text-decoration: none;
+            transition: 0.3s; display: inline-block;
+        }
+        .btn-premium-nav:hover { background: var(--yellow); color: var(--navy); transform: translateY(-2px); }
+
+        .mobile-toggle { display: none; cursor: pointer; flex-direction: column; gap: 6px; }
+        .mobile-toggle div { width: 25px; height: 2px; background: var(--navy); }
+
+        /* --- Hero Section --- */
+        .products-hero {
+            height: 65vh; 
+            background: linear-gradient(rgba(15, 26, 47, 0.85), rgba(15, 26, 47, 0.85)), url('https://i.postimg.cc/qRmhH6Cm/image.png');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--white); display: flex; align-items: center; justify-content: center;
+            text-align: center; overflow: hidden; padding-top: 100px;
+        }
+        .hero-title { font-size: clamp(80px, 16vw, 260px); color: var(--yellow); line-height: 0.8; filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5)); }
+        .hero-subtitle { font-size: clamp(18px, 2.5vw, 36px); font-family: 'Playfair Display', serif; font-style: italic; opacity: 0.95; margin-top: 20px; }
+
+        /* --- Intro Layout --- */
+        .intro-one-roof { background: var(--white); border-bottom: 1px solid var(--border); padding: 100px 5%; }
+        .intro-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+        .intro-header h2 { font-size: clamp(50px, 7vw, 110px); color: var(--navy); line-height: 0.85; }
+        .intro-header span { color: var(--yellow); }
+        .intro-text p { font-size: 22px; line-height: 1.8; color: var(--text-muted); font-weight: 300; }
+
+        /* --- Dense Bento Grid --- */
+        .products-grid-section { background: var(--off-white); padding: 80px 5%; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-flow: dense;
+            gap: 25px;
+        }
+
+        .bento-card {
+            background: var(--white);
+            padding: 60px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: 0.6s var(--transition-premium);
+            position: relative;
+            overflow: hidden;
+            min-height: 480px;
+        }
+        .bento-card:hover { 
+            transform: translateY(-15px); 
+            border-color: var(--yellow); 
+            box-shadow: 0 40px 100px rgba(15, 26, 47, 0.1); 
+        }
+
+        .card-uniforms { grid-column: span 8; grid-row: span 2; background: var(--navy); color: var(--white); border: none; }
+        .card-staff { grid-column: span 4; grid-row: span 2; background: var(--yellow); }
+        .card-acc { grid-column: span 4; grid-row: span 2; }
+        .card-foot { grid-column: span 4; grid-row: span 2; }
+        .card-indus { grid-column: span 4; grid-row: span 2; background: var(--yellow-soft); }
+        .card-essentials { grid-column: span 6; grid-row: span 2; }
+        .card-branding { grid-column: span 6; grid-row: span 2; }
+
+        .product-icon { font-size: 55px; margin-bottom: 30px; display: block; }
+        .bento-card h5 { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--navy); margin-bottom: 20px; border-bottom: 4px solid var(--yellow); padding-bottom: 12px; display: inline-block; }
+        .card-uniforms h5 { color: var(--white); }
+        .card-staff h5 { border-bottom-color: var(--navy); }
+        .card-uniforms h3 { font-size: clamp(40px, 5vw, 85px); color: var(--yellow); margin-bottom: 25px; line-height: 0.9; }
+        .card-staff h4 { font-family: 'Bebas Neue', sans-serif; font-size: 55px; color: var(--navy); line-height: 0.9; margin-top: 10px; }
+
+        .product-list { list-style: none; margin-top: 25px; flex-grow: 1; }
+        .product-list li { 
+            font-size: 19px; 
+            margin-bottom: 14px; 
+            color: var(--text-muted); 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+            font-weight: 400;
+        }
+        .product-list li::before { content: '→'; color: var(--yellow); font-weight: 900; }
+        .card-uniforms .product-list li { color: rgba(255,255,255,0.8); }
+        .card-staff .product-list li { color: var(--navy); }
+        .card-staff .product-list li::before { color: var(--navy); }
+
+        .btn-card-action {
+            margin-top: 40px;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            color: var(--navy);
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center; gap: 12px;
+            transition: 0.3s;
+        }
+        .btn-card-action:hover { color: var(--yellow); transform: translateX(12px); }
+        .card-uniforms .btn-card-action { color: var(--yellow); }
+
+        /* --- COMING SOON DIGITAL SECTION --- */
+        .digital-coming-soon { 
+            background: var(--navy); color: var(--white); 
+            padding: 180px 5%; overflow: hidden; position: relative; 
+            text-align: center;
+        }
+        .digital-glow {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; height: 80%; background: radial-gradient(circle, rgba(255, 204, 0, 0.08) 0%, transparent 70%);
+            z-index: 0; pointer-events: none;
+        }
+        .digital-coming-soon h2 { 
+            font-size: clamp(60px, 12vw, 180px); color: var(--yellow); 
+            position: relative; z-index: 2; margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+        .digital-tagline { 
+            font-family: 'Playfair Display', serif; font-style: italic; 
+            font-size: clamp(24px, 4vw, 60px); color: var(--white); 
+            margin-bottom: 60px; display: block; position: relative; z-index: 2;
+        }
+        .digital-info-box { 
+            max-width: 850px; margin: 0 auto; position: relative; z-index: 2;
+            padding: 40px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(10px);
+        }
+        .digital-info-box p { font-size: 24px; line-height: 1.8; font-weight: 300; opacity: 0.9; }
+        .digital-badge { 
+            display: inline-block; padding: 12px 30px; background: var(--yellow); 
+            color: var(--navy); font-family: 'Bebas Neue', sans-serif; font-size: 22px; 
+            margin-top: 40px; transform: rotate(-2deg); box-shadow: 10px 10px 0 rgba(0,0,0,0.3);
+        }
+
+        /* --- HUGE CONTACT --- */
+        .huge-contact { text-align: center; padding: 220px 5%; background: var(--white); overflow: hidden; }
+        .huge-phone { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 15vw, 280px); color: var(--navy); text-decoration: none; line-height: 0.8; transition: 0.8s var(--transition-smooth); display: block; margin: 60px 0; white-space: nowrap; }
+        .huge-phone:hover { color: var(--yellow); transform: scale(1.08); letter-spacing: 0.02em; }
+        .btn-xl { padding: 25px 110px; font-family: 'Bebas Neue', sans-serif; font-size: 28px; text-decoration: none; transition: 0.5s var(--transition-smooth); border: 2px solid transparent; display: inline-block; }
+        .btn-xl.yellow { background: var(--yellow); color: var(--navy); }
+        .btn-xl:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 25px 55px rgba(0,0,0,0.25); }
+
+        /* --- Footer --- */
+        footer { background: var(--navy); color: var(--white); padding: 150px 5% 70px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-logo-img { height: clamp(100px, 15vw, 150px); width: auto; margin-bottom: 40px; object-fit: contain; }
+        .footer-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(20px, 3vw, 28px); color: var(--yellow); margin-bottom: 70px; display: block; opacity: 0.95; }
+        .footer-links { display: flex; justify-content: center; gap: 45px; flex-wrap: wrap; margin-bottom: 90px; }
+        .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 14px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.2em; transition: 0.3s; }
+        .footer-links a:hover { color: var(--white); transform: translateY(-5px); }
+        .copyright { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.45em; margin-top: 120px; text-transform: uppercase; }
+
+        .section-tag { display: block; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7em; color: var(--text-muted); margin-bottom: 35px; }
+
+        @media (max-width: 1024px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card { grid-column: span 12 !important; min-height: auto; }
+            .intro-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+        @media (max-width: 768px) {
+            nav { height: 80px; }
+            .nav-links, .nav-actions .btn-premium-nav { display: none; }
+            .mobile-toggle { display: flex; }
+            .nav-logo-text { font-size: 22px; }
+            .nav-logo-img { height: 50px; }
+            section { padding: 80px 5%; }
+            .digital-coming-soon { padding: 120px 8%; }
+            .digital-info-box p { font-size: 19px; }
+            .huge-phone { font-size: clamp(35px, 14vw, 90px); }
+            .btn-xl { padding: 22px 60px; font-size: 22px; width: 100%; }
+        }
+
+        .mobile-nav { position: fixed; top: 0; right: -100%; width: 100%; height: 100%; background: var(--navy); z-index: 9999; transition: 0.8s cubic-bezier(0.23, 1, 0.32, 1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav a { color: var(--white); text-decoration: none; font-size: 40px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
+        .mobile-close { position: absolute; top: 30px; right: 6%; color: var(--white); font-size: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <a href="index.html" class="nav-logo-container">
+            <img src="https://i.postimg.cc/k5RqxX47/image.png" alt="Pal Garments Logo" class="nav-logo-img">
+            <span class="nav-logo-text">PAL GARMENTS</span>
+        </a>
+        <div class="nav-links">
+            <a href="about.html">About Legacy</a>
+            <a href="schools.html">Partner Schools</a>
+            <a href="products.html" style="color: var(--yellow)">Products</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="contact.html" class="btn-premium-nav">Enquire Bulk</a>
+            <div class="mobile-toggle" id="menu-btn">
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-menu">
+        <div class="mobile-close" id="menu-close">✕</div>
+        <a href="about.html" onclick="toggleMenu()">About Legacy</a>
+        <a href="schools.html" onclick="toggleMenu()">Partner Schools</a>
+        <a href="products.html" onclick="toggleMenu()">Products</a>
+        <a href="contact.html" onclick="toggleMenu()">Contact</a>
+        <a href="tel:+9194150XXXXX" style="color: var(--yellow)">Call Now</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="products-hero">
+        <div class="reveal">
+            <h1 class="hero-title">OUR PRODUCTS</h1>
+            <p class="hero-subtitle">"where every stitch tells a story of quality"</p>
+        </div>
+    </section>
+
+    <!-- Complete Solutions Intro -->
+    <section class="intro-one-roof">
+        <div class="container intro-grid">
+            <div class="intro-header reveal">
+                <span class="section-tag">Total Inventory Solutions</span>
+                <h2>One Roof. <br><span>Every Need.</span></h2>
+            </div>
+            <div class="intro-text reveal stagger-1">
+                <p>We provide everything from student essentials to institutional uniforms — all under one roof with uncompromised quality, durable fabric, and complete customization for Gonda's premier institutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Products Bento Grid -->
+    <section class="products-grid-section">
+        <div class="container">
+            <div class="bento-grid">
+                <!-- 1. School Uniforms -->
+                <div class="bento-card card-uniforms reveal">
+                    <span class="product-icon">👕</span>
+                    <h5>School Uniforms</h5>
+                    <h3>The Core Collection</h3>
+                    <p>High-quality, durable uniforms manufactured in-house with proper fitting and long-lasting fabric for all classes.</p>
+                    <ul class="product-list">
+                        <li>Primary to Senior Secondary</li>
+                        <li>Sports & House Sets</li>
+                        <li>Perfect-fit Custom Measurements</li>
+                    </ul>
+                    <a href="contact.html" class="btn-card-action">Check Availability</a>
+                </div>
+
+                <!-- 2. Staff Uniforms -->
+                <div class="bento-card card-staff reveal stagger-1">
+                    <span class="product-icon" style="color:var(--navy)">👩‍🏫</span>
+                    <h5>Staff Uniforms</h5>
+                    <h4>Teaching & Professional Wear</h4>
+                    <ul class="product-list">
+                        <li>Elegant Suits & Sarees</li>
+                        <li>Premium Shirting & Suiting</li>
+                        <li>Custom Stitching Service</li>
+                    </ul>
+                    <a href="contact.html" class="btn-card-action" style="font-size: 20px;">Enquire Pricing</a>
+                </div>
+
+                <!-- 3. Accessories -->
+                <div class="bento-card card-acc reveal stagger-2">
+                    <span class="product-icon">🧦</span>
+                    <h5>Accessories</h5>
+                    <ul class="product-list">
+                        <li>Premium Ties & Belts</li>
+                        <li>Cotton-blend Socks</li>
+                        <li>Custom School Badges</li>
+                    </ul>
+                    <a href="contact.html" class="btn-card-action">View Items</a>
+                </div>
+
+                <!-- 4. Footwear -->
+                <div class="bento-card card-foot reveal">
+                    <span class="product-icon">👞</span>
+                    <h5>Footwear</h5>
+                    <p>Reliable daily footwear:</p>
+                    <ul class="product-list">
+                        <li>Standard School Shoes</li>
+                        <li>High-grip PT Shoes</li>
+                    </ul>
+                    <a href="contact.html" class="btn-card-action">Check Sizes</a>
+                </div>
+
+                <!-- 5. Other Solutions -->
+                <div class="bento-card card-indus reveal stagger-1">
+                    <span class="product-icon">🏢</span>
+                    <h5>Other Solutions</h5>
+                    <ul class="product-list">
+                        <li>Security Guard Uniforms</li>
+                        <li>Industrial / Company Wear</li>
+                        <li>Lab Coats 🧪</li>
+                    </ul>
+                    <a href="contact.html" class="btn-card-action">Request Quote</a>
+                </div>
+
+                <!-- 6. School Essentials (Wide) -->
+                <div class="bento-card card-essentials reveal">
+                    <span class="product-icon">🎒</span>
+                    <h5>School Essentials</h5>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <ul class="product-list">
+                            <li>Heavy-duty Bags</li>
+                            <li>BPA-Free Boxes</li>
+                        </ul>
+                        <ul class="product-list">
+                            <li>Leak-proof Bottles</li>
+                            <li>Pencil Cases</li>
+                        </ul>
+                    </div>
+                    <a href="contact.html" class="btn-card-action">Check Stock</a>
+                </div>
+
+                <!-- 7. Institutional Branding -->
+                <div class="bento-card card-branding reveal stagger-1">
+                    <span class="product-icon">🏫</span>
+                    <h5>Branding & Custom</h5>
+                    <p style="margin-bottom: 15px; font-size: 18px; color: var(--text-muted);">Customized products to build a strong institutional identity.</p>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <ul class="product-list">
+                            <li>Digital I-Cards</li>
+                            <li>School Flags</li>
+                        </ul>
+                        <ul class="product-list">
+                            <li>Sashes & Badges</li>
+                            <li>Identity Caps</li>
+                        </ul>
+                    </div>
+                    <a href="contact.html" class="btn-card-action">Institutional Enquiries</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMING SOON DIGITAL EVOLUTION SECTION (Updated Text) -->
+    <section class="digital-coming-soon reveal">
+        <div class="digital-glow"></div>
+        <span class="section-tag" style="color:rgba(255,255,255,0.4); margin-bottom: 20px;">Digital Evolution</span>
+        <h2>COMING SOON</h2>
+        <span class="digital-tagline">🛒 Click. Order. Delivered.</span>
+        
+        <div class="digital-info-box reveal stagger-1">
+            <p>Your complete school shopping experience is going digital very soon — with home delivery and online ordering via our app & website, making everything faster, easier, and hassle-free.</p>
+            <div class="digital-badge">Launching Soon</div>
+        </div>
+    </section>
+
+    <!-- HUGE CONTACT SECTION -->
+    <section id="contact" class="huge-contact">
+        <span class="section-tag reveal">Product Enquiries</span>
+        <h2 class="reveal stagger-1">Need a customized solution?</h2>
+        <a href="tel:+9194150XXXXX" class="huge-phone reveal stagger-2">+91 94150 XXXXX</a>
+        <div class="reveal stagger-3">
+            <a href="contact.html" class="btn-xl yellow">Get Wholesale Pricing</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="reveal">
+            <img src="https://i.postimg.cc/k5RqxX47/image.png" alt="Footer Logo" class="footer-logo-img">
+        </div>
+        <span class="footer-tagline reveal stagger-1">Where Every Stitch Tells a Story of Quality</span>
+        <div class="footer-links reveal stagger-2">
+            <a href="index.html">Home</a><a href="about.html">About</a><a href="schools.html">Schools</a><a href="products.html">Products</a><a href="contact.html">Contact</a>
+        </div>
+        <div class="copyright">© 2026 PAL GARMENTS · GONDA · ALL RIGHTS RESERVED</div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function toggleMenu() { mobileMenu.classList.toggle('active'); }
+        menuBtn.addEventListener('click', toggleMenu);
+        menuClose.addEventListener('click', toggleMenu);
+
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement, b = document.body, st = 'scrollTop', sh = 'scrollHeight';
+            const percent = (h[st] || b[st]) / ((h[sh] || b[sh]) - h.clientHeight) * 100;
+            document.getElementById('scroll-progress').style.width = percent + "%";
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
