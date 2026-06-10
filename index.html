@@ -19,8 +19,8 @@
             --text-dark: #111111;
             --text-muted: #777777;
             --border: #F0F0F0;
-            --transition-premium: 1.4s cubic-bezier(0.23, 1, 0.32, 1);
-            --transition-smooth: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-premium: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         /* Basic Reset */
@@ -44,20 +44,23 @@
         h1, h2, h3, h4, h5, .impact-text { font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; line-height: 0.9; }
         .italic-serif { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; text-transform: lowercase; }
 
-        section { padding: 140px 5%; position: relative; }
+        section { padding: 120px 5%; position: relative; }
         .container { max-width: 1400px; margin: 0 auto; }
 
-        /* --- Reveal Animations --- */
+        /* --- SNAPPY REVEAL ANIMATIONS (SUPER FAST & SNAPPY) --- */
         .reveal { 
             opacity: 0; 
-            transform: translateY(60px) scale(0.98); 
-            filter: blur(5px);
-            transition: all 1.2s var(--transition-premium);
+            transform: translateY(20px); 
+            filter: blur(1px);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), 
+                        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), 
+                        filter 0.35s ease-out;
             will-change: transform, opacity, filter;
         }
-        .reveal.in-view { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-        .stagger-1 { transition-delay: 0.1s; }
-        .stagger-2 { transition-delay: 0.2s; }
+        .reveal.in-view { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .stagger-1 { transition-delay: 0.05s; }
+        .stagger-2 { transition-delay: 0.1s; }
+        .stagger-3 { transition-delay: 0.15s; }
 
         /* --- Navbar --- */
         nav {
@@ -65,17 +68,17 @@
             background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(25px);
             border-bottom: 1px solid var(--border);
             display: flex; align-items: center; justify-content: space-between;
-            padding: 0 5%; z-index: 9000; transition: 0.4s var(--transition-smooth);
+            padding: 0 5%; z-index: 9000; transition: 0.3s var(--transition-smooth);
         }
-        nav.scrolled { height: 80px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        nav.scrolled { height: 80px; box-shadow: 0 15px 45px rgba(0,0,0,0.06); }
         .nav-logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
         .nav-logo-img { height: 75px; width: auto; transition: 0.4s; object-fit: contain; }
         nav.scrolled .nav-logo-img { height: 55px; }
         .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--navy); letter-spacing: 0.05em; transition: 0.4s; }
         nav.scrolled .nav-logo-text { font-size: 26px; }
 
-        .nav-links { display: flex; gap: 35px; }
-        .nav-links a { text-decoration: none; color: var(--navy); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; transition: 0.3s; }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { text-decoration: none; color: var(--navy); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; transition: 0.3s; }
         .nav-links a:hover { color: var(--yellow); }
 
         .btn-premium-nav {
@@ -86,8 +89,9 @@
         }
         .btn-premium-nav:hover { background: var(--yellow); color: var(--navy); transform: translateY(-2px); }
 
-        .mobile-toggle { display: none; cursor: pointer; flex-direction: column; gap: 6px; }
-        .mobile-toggle div { width: 25px; height: 2px; background: var(--navy); }
+        /* Mobile Nav Toggle */
+        .mobile-toggle { display: none; cursor: pointer; flex-direction: column; gap: 8px; z-index: 10001; }
+        .mobile-toggle div { width: 32px; height: 2px; background: var(--navy); transition: 0.3s; }
 
         /* --- Hero Section --- */
         .products-hero {
@@ -218,6 +222,46 @@
         .btn-xl.yellow { background: var(--yellow); color: var(--navy); }
         .btn-xl:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 25px 55px rgba(0,0,0,0.25); }
 
+        /* --- Floating Action Buttons (WA & Phone) --- */
+        .floating-action-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9998;
+        }
+        .fab-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50% !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(15, 26, 47, 0.3);
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            position: relative;
+        }
+        .fab-btn:hover {
+            transform: scale(1.1) translateY(-6px);
+            box-shadow: 0 15px 40px rgba(15, 26, 47, 0.45);
+        }
+        .fab-wa {
+            background-color: #25D366;
+            color: #FFFFFF;
+        }
+        .fab-call {
+            background-color: var(--yellow);
+            color: var(--navy);
+        }
+        .fab-btn svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
         /* --- Footer --- */
         footer { background: var(--navy); color: var(--white); padding: 150px 5% 70px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
         .footer-logo-img { height: clamp(100px, 15vw, 150px); width: auto; margin-bottom: 40px; object-fit: contain; }
@@ -228,6 +272,17 @@
         .copyright { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.45em; margin-top: 120px; text-transform: uppercase; }
 
         .section-tag { display: block; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7em; color: var(--text-muted); margin-bottom: 35px; }
+
+        /* Mobile Nav Menu */
+        .mobile-nav { position: fixed; top: 0; right: -100%; width: 100%; height: 100%; background: var(--navy); z-index: 10000; transition: 0.8s cubic-bezier(0.23, 1, 0.32, 1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav a { color: var(--white); text-decoration: none; font-size: 40px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
+        .mobile-close { position: absolute; top: 30px; right: 6%; color: var(--white); font-size: 40px; cursor: pointer; }
+
+        /* Hamburger Animation Toggle */
+        .mobile-toggle.active div:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); background: var(--white); }
+        .mobile-toggle.active div:nth-child(2) { opacity: 0; }
+        .mobile-toggle.active div:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); background: var(--white); }
 
         @media (max-width: 1024px) {
             .bento-grid { grid-template-columns: 1fr; }
@@ -245,12 +300,10 @@
             .digital-info-box p { font-size: 19px; }
             .huge-phone { font-size: clamp(35px, 14vw, 90px); }
             .btn-xl { padding: 22px 60px; font-size: 22px; width: 100%; }
+            .floating-action-buttons { bottom: 20px; right: 20px; gap: 12px; }
+            .fab-btn { width: 55px; height: 55px; }
+            .fab-btn svg { width: 26px; height: 26px; }
         }
-
-        .mobile-nav { position: fixed; top: 0; right: -100%; width: 100%; height: 100%; background: var(--navy); z-index: 9999; transition: 0.8s cubic-bezier(0.23, 1, 0.32, 1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
-        .mobile-nav.active { right: 0; }
-        .mobile-nav a { color: var(--white); text-decoration: none; font-size: 40px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
-        .mobile-close { position: absolute; top: 30px; right: 6%; color: var(--white); font-size: 40px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -260,7 +313,7 @@
     <!-- Navbar -->
     <nav id="navbar">
         <a href="index.html" class="nav-logo-container">
-            <img src="https://i.postimg.cc/k5RqxX47/image.png" alt="Pal Garments Logo" class="nav-logo-img">
+            <img src="https://i.postimg.cc/QxSX4Z1q/image-Photoroom.png" alt="Pal Garments Logo" class="nav-logo-img">
             <span class="nav-logo-text">PAL GARMENTS</span>
         </a>
         <div class="nav-links">
@@ -323,7 +376,7 @@
                         <li>Sports & House Sets</li>
                         <li>Perfect-fit Custom Measurements</li>
                     </ul>
-                    <a href="contact.html" class="btn-card-action">Check Availability</a>
+                    <a href="contact.html" class="btn-card-action">Request Quote</a>
                 </div>
 
                 <!-- 2. Staff Uniforms -->
@@ -336,7 +389,7 @@
                         <li>Premium Shirting & Suiting</li>
                         <li>Custom Stitching Service</li>
                     </ul>
-                    <a href="contact.html" class="btn-card-action" style="font-size: 20px;">Enquire Pricing</a>
+                    <a href="contact.html" class="btn-card-action">Request Quote</a>
                 </div>
 
                 <!-- 3. Accessories -->
@@ -348,7 +401,7 @@
                         <li>Cotton-blend Socks</li>
                         <li>Custom School Badges</li>
                     </ul>
-                    <a href="contact.html" class="btn-card-action">View Items</a>
+                    <a href="contact.html" class="btn-card-action">Request Quote</a>
                 </div>
 
                 <!-- 4. Footwear -->
@@ -360,7 +413,7 @@
                         <li>Standard School Shoes</li>
                         <li>High-grip PT Shoes</li>
                     </ul>
-                    <a href="contact.html" class="btn-card-action">Check Sizes</a>
+                    <a href="contact.html" class="btn-card-action">Request Quote</a>
                 </div>
 
                 <!-- 5. Other Solutions -->
@@ -389,7 +442,7 @@
                             <li>Pencil Cases</li>
                         </ul>
                     </div>
-                    <a href="contact.html" class="btn-card-action">Check Stock</a>
+                    <a href="contact.html" class="btn-card-action">Request Quote</a>
                 </div>
 
                 <!-- 7. Institutional Branding -->
@@ -407,13 +460,13 @@
                             <li>Identity Caps</li>
                         </ul>
                     </div>
-                    <a href="contact.html" class="btn-card-action">Institutional Enquiries</a>
+                    <a href="contact.html" class="btn-card-action">Request Quote</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- COMING SOON DIGITAL EVOLUTION SECTION (Updated Text) -->
+    <!-- COMING SOON DIGITAL EVOLUTION SECTION -->
     <section class="digital-coming-soon reveal">
         <div class="digital-glow"></div>
         <span class="section-tag" style="color:rgba(255,255,255,0.4); margin-bottom: 20px;">Digital Evolution</span>
@@ -436,23 +489,50 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer with Vedonyx Integration -->
     <footer>
         <div class="reveal">
-            <img src="https://i.postimg.cc/k5RqxX47/image.png" alt="Footer Logo" class="footer-logo-img">
+            <img src="https://i.postimg.cc/QxSX4Z1q/image-Photoroom.png" alt="Footer Logo" class="footer-logo-img">
         </div>
         <span class="footer-tagline reveal stagger-1">Where Every Stitch Tells a Story of Quality</span>
         <div class="footer-links reveal stagger-2">
             <a href="index.html">Home</a><a href="about.html">About</a><a href="schools.html">Schools</a><a href="products.html">Products</a><a href="contact.html">Contact</a>
         </div>
-        <div class="copyright">© 2026 PAL GARMENTS · GONDA · ALL RIGHTS RESERVED</div>
+        <div class="copyright">
+            © 2026 PAL GARMENTS · GONDA · ALL RIGHTS RESERVED
+            <div style="margin-top: 15px; font-size: 12px; letter-spacing: 0.15em; opacity: 0.75; text-transform: uppercase;">
+                Developed by <a href="https://vedonyx.com" target="_blank" style="color: var(--yellow); text-decoration: none; font-weight: 700; transition: color 0.3s; margin-left: 4px;" onmouseover="this.style.color='#ffffff';" onmouseout="this.style.color='var(--yellow)';">Vedonyx</a>
+            </div>
+        </div>
     </footer>
+
+    <!-- Fixed Floating Action Buttons (WhatsApp & Call) exactly as per Uniformers screenshots -->
+    <div class="floating-action-buttons">
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/918175933212" target="_blank" class="fab-btn fab-wa" aria-label="WhatsApp Us">
+            <svg viewBox="0 0 24 24">
+                <path d="M12.012 2C6.485 2 2 6.485 2 12.012c0 1.767.46 3.427 1.267 4.887L2 22l5.22-.1.21-.11a9.96 9.96 0 0 0 4.582 1.22c5.527 0 10.012-4.485 10.012-10.012S17.539 2 12.012 2zm6.273 14.153c-.25.7-1.42 1.3-1.95 1.37-.48.07-1.1.1-3.23-.73-2.73-1.05-4.49-3.83-4.63-4.01-.13-.19-1.12-1.49-1.12-2.85 0-1.36.7-2.03.95-2.31.25-.27.55-.34.73-.34l.52.01c.17 0 .4.01.58.42.2.47.68 1.66.74 1.78.06.12.1.27.02.44-.08.17-.12.27-.24.42-.12.15-.26.33-.37.44-.12.12-.25.25-.11.48.14.23.63 1.04 1.35 1.68.93.83 1.71 1.08 1.95 1.2.24.12.38.1.52-.06.14-.17.61-.71.77-.95.16-.24.32-.2.54-.12s1.42.67 1.66.79c.24.12.4.18.46.28.06.07.06.41-.19 1.11z"/>
+            </svg>
+        </a>
+        <!-- Calling Button -->
+        <a href="tel:+918175933212" class="fab-btn fab-call" aria-label="Call Us">
+            <svg viewBox="0 0 24 24">
+                <path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.11-.27 11.36 11.36 0 0 0 3.58 1.15 1 1 0 0 1 .89 1v3.58a1 1 0 0 1-1.11 1A19.92 19.92 0 0 1 3 4.11 1 1 0 0 1 4 3h3.58a1 1 0 0 1 1 .89 11.36 11.36 0 0 0 1.15 3.58 1 1 0 0 1-.27 1.11z"/>
+            </svg>
+        </a>
+    </div>
 
     <script>
         const menuBtn = document.getElementById('menu-btn');
         const menuClose = document.getElementById('menu-close');
         const mobileMenu = document.getElementById('mobile-menu');
-        function toggleMenu() { mobileMenu.classList.toggle('active'); }
+        
+        // Mobile menu toggle
+        function toggleMenu() { 
+            mobileMenu.classList.toggle('active'); 
+            menuBtn.classList.toggle('active');
+        }
+        
         menuBtn.addEventListener('click', toggleMenu);
         menuClose.addEventListener('click', toggleMenu);
 
@@ -465,13 +545,14 @@
             else nav.classList.remove('scrolled');
         });
 
+        // Fast snappy view loading observers
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('in-view');
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0, rootMargin: '0px 0px 150px 0px' });
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     </script>
